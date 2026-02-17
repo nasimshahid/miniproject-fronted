@@ -23,6 +23,15 @@ function HomePage() {
           <p className="lead mb-4">
             Glad to see you back on our platform.
           </p>
+          <button
+            className="btn btn-light"
+            onClick={() => {
+                localStorage.clear();
+                window.location.href = "/";
+            }}
+            >
+            Logout
+            </button>
         </div>
       </div>
     </div>
