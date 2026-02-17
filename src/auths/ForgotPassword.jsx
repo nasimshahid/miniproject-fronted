@@ -1,8 +1,31 @@
-import React from "react";
+import axios from "axios";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function ForgotPassword() {
-    const navigate = useNavigate()
+  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+  async function handleReset(e) {
+    e.preventDefault();
+    if (email === "") {
+      toast.error("Reqiured Field");
+      return;
+    }
+    let res = await axios.post("http://localhost:3000/forgotPassword", {
+      email,
+    });
+
+    if (res.data.errorCode === 200) {
+      toast.success(res.data.message);
+      sessionStorage.setItem("id", res.data.otpData._id);
+      navigate("/otp-verified");
+    } else {
+      toast.error(res.data.message);
+      navigate("/register");
+    }
+    console.log(res);
+  }
   return (
     <div
       className="vh-100 d-flex align-items-center justify-content-center"
@@ -32,6 +55,8 @@ function ForgotPassword() {
               type="email"
               className="form-control rounded-pill shadow-sm"
               placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -45,6 +70,7 @@ function ForgotPassword() {
                 color: "#fff",
                 border: "none",
               }}
+              onClick={handleReset}
             >
               Send Reset Link
             </button>
@@ -52,7 +78,8 @@ function ForgotPassword() {
 
           <div className="text-center mt-3">
             <small className="text-muted">
-              Remember your password? <span onClick={()=>navigate("/")}>Login</span> 
+              Remember your password?{" "}
+              <span onClick={() => navigate("/")}>Login</span>
             </small>
           </div>
         </form>

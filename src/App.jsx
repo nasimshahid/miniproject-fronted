@@ -10,6 +10,8 @@ import ResetPassword from './auths/ResetPassword'
 import Navbar from './components/Navbar'
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer } from 'react-toastify';
+import TodoList from './pages/TodoList'
+
 
 function App() {
 
@@ -25,6 +27,7 @@ function App() {
       <Route path='/forgot-password' element={<ForgotPassword/>}/>
       <Route path='/otp-verified' element={<OtpVerified/>}/>
       <Route path='/reset-password' element={<ResetPassword/>}/>
+      <Route path='/todo-list' element={<TodoList/>}/>
     </Routes>
    </BrowserRouter>
    
