@@ -27,6 +27,10 @@ function Login() {
           setTimeout(() => {
             setLoading(false);
             toast.success(response.data.result);
+            localStorage.setItem("token",response.data.token)
+            localStorage.setItem("email",response.data.user.email)
+            localStorage.setItem("userId",response.data.user._id)
+
             navigate("/todo-list");
           }, 3000);
         } else if (response.data.statusCode === 300) {
