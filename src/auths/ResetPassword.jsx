@@ -1,6 +1,40 @@
+import axios from "axios";
 import React from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function ResetPassword() {
+      const [password, setPassword] = React.useState("")
+      const [confirmPassword, setConfirmPassword] = React.useState("")
+      const navigate=useNavigate()
+  const id = sessionStorage.getItem("id");
+     async function handleUpdate(e){
+         e.preventDefault(e)
+                if (password === "" || confirmPassword === "") {
+        
+                    toast.error("All fields are required")
+                    return
+                }
+                if (password !== confirmPassword) {
+                    toast.error("Password and confirm password should be same")
+                    return
+                }
+                if (password.length < 6) {
+                    toast.error("Password should be at least 6 characters")
+                    return
+                }
+          let response=   await   axios.post("http://localhost:3000/setPassword",{id,password})
+console.log(response);
+if (response.data.errorCode===200) {
+  toast.success(response.data.message)
+  navigate("/")
+  sessionStorage.clear()
+  
+}else{
+   toast.success(response.data.message)
+}
+
+      }
   return (
     <div
       className="vh-100 d-flex align-items-center justify-content-center"
@@ -30,6 +64,9 @@ function ResetPassword() {
               type="password"
               className="form-control rounded-pill shadow-sm"
               placeholder="Enter new password"
+               value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+              
             />
           </div>
 
@@ -40,6 +77,8 @@ function ResetPassword() {
               type="password"
               className="form-control rounded-pill shadow-sm"
               placeholder="Confirm new password"
+               value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
             />
           </div>
 
@@ -52,7 +91,9 @@ function ResetPassword() {
                 background: "linear-gradient(45deg, #36d1dc, #5b86e5)",
                 color: "#fff",
                 border: "none",
+                
               }}
+              onClick={handleUpdate}
             >
               Update Password
             </button>
